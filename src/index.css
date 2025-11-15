@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 210 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 30% 15%;
+
+    --primary: 32 65% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 45% 25%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 95%;
+    --muted-foreground: 210 15% 45%;
+
+    --accent: 32 85% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 32 65% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 210 45% 25%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 32 65% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 45% 30%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 210 45% 20%;
+    --sidebar-ring: 32 65% 55%;
+
+    --chart-1: 32 65% 55%;
+    --chart-2: 210 45% 25%;
+    --chart-3: 32 85% 65%;
+    --chart-4: 210 35% 40%;
+    --chart-5: 25 75% 50%;
+  }
+
+  .dark {
+    --background: 210 40% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 210 35% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 210 35% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 32 65% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 45% 25%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 30% 18%;
+    --muted-foreground: 210 15% 60%;
+
+    --accent: 32 85% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 30% 20%;
+    --input: 210 30% 20%;
+    --ring: 32 65% 55%;
+
+    --sidebar-background: 210 45% 15%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 32 65% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 45% 20%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 210 45% 12%;
+    --sidebar-ring: 32 65% 55%;
+
+    --chart-1: 32 65% 55%;
+    --chart-2: 210 45% 35%;
+    --chart-3: 32 85% 65%;
+    --chart-4: 210 35% 50%;
+    --chart-5: 25 75% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    direction: rtl;
+  }
+
+  input, textarea, select {
+    direction: rtl;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shadow-card {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+  
+  .print\:hidden {
+    display: none !important;
+  }
+  
+  .print\:shadow-none {
+    box-shadow: none !important;
+  }
+  
+  @page {
+    margin: 1cm;
+    size: A4;
+  }
+}
